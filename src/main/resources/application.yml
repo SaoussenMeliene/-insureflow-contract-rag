@@ -1,0 +1,53 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: contract-rag-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/rag_db
+    username: postgres
+    password: "0000"
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+
+
+# ✅ LangChain4j — Ollama (embeddings locaux)
+langchain4j:
+  ollama:
+    embedding-model:
+      base-url: http://localhost:11434
+      model-name: nomic-embed-text
+      timeout: 60s
+
+# ✅ Groq API — inchangé
+groq:
+  api-key: ${GROQ_API_KEY}
+  model: llama-3.3-70b-versatile
+  base-url: https://api.groq.com/openai/v1
+
+# ✅ pgvector — configuration LangChain4j
+# Le nom de la table reste identique → contract_chunks
+# Les données déjà indexées sont réutilisables sans réindexation
+pgvector:
+  host: localhost
+  port: 5433
+  database: rag_db
+  user: postgres
+  password: "0000"
+  table: contract_chunks
+  dimension: 768
+
+# ✅ Eureka — inchangé
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
