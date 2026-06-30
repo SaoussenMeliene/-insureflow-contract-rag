@@ -35,12 +35,13 @@ groq:
 # ✅ pgvector — configuration LangChain4j
 # Le nom de la table reste identique → contract_chunks
 # Les données déjà indexées sont réutilisables sans réindexation
+# ✅ Après (Render)
 pgvector:
-  host: localhost
-  port: 5433
-  database: rag_db
-  user: postgres
-  password: "0000"
+  host: ${PGVECTOR_HOST:localhost}
+  port: ${PGVECTOR_PORT:5432}
+  database: ${PGVECTOR_DB:insureflow_db}
+  user: ${PGVECTOR_USER:postgres}
+  password: ${PGVECTOR_PASSWORD:}
   table: contract_chunks
   dimension: 768
 
